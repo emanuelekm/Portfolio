@@ -47,33 +47,33 @@ const projects = [
     ],
   },
   {
-  index: "03",
-  title: "Sistema de Gerenciamento de Bibliotecas",
-  shortDescription: "Sistema Desktop",
-  description: "Sistema desenvolvido em C# com Windows Forms e MySQL para automatizar o gerenciamento de uma biblioteca, permitindo o controle de usuários, empréstimos, devoluções e informações dos livros.",
-  objective: "Desenvolver uma aplicação completa para praticar programação orientada a objetos, integração com banco de dados, controle de acesso e desenvolvimento de sistemas desktop.",
-  tech: ["C#", "Windows Forms", "MySQL"],
-  features: [
-    "Cadastro e gerenciamento de livros",
-    "Controle de usuários",
-    "Controle de empréstimos e devoluções",
-    "Perfis de Administrador e Leitor",
-    "Gerenciamento de sessões",
-    "Geração de relatórios em PDF"
-  ],
-  link: "https://github.com/emanuelekm/GerenciamentoBiblioteca.git",
-  demo: null,
-  image: "assets/gerenciamento.webp",
-  // Ordem fixa da galeria: acesso → tela principal → gerenciamento → banco → identidade do sistema.
-  gallery: [
-    "assets/project_biblioteca/01-login.webp",          // login
-    "assets/project_biblioteca/02-inicio-admin.webp",   // painel inicial do administrador
-    "assets/project_biblioteca/03-alterar-acervo.webp", // gerenciamento do acervo
-    "assets/project_biblioteca/04-banco-relacao.webp",  // relação do banco de dados
-    "assets/project_biblioteca/05-librarium-logo.webp", // Librarium
-    "assets/project_biblioteca/06-logo-card.webp"       // identidade visual
-  ],
-},
+    index: "03",
+    title: "Sistema de Gerenciamento de Bibliotecas",
+    shortDescription: "Sistema Desktop",
+    description: "Sistema desenvolvido em C# com Windows Forms e MySQL para automatizar o gerenciamento de uma biblioteca, permitindo o controle de usuários, empréstimos, devoluções e informações dos livros.",
+    objective: "Desenvolver uma aplicação completa para praticar programação orientada a objetos, integração com banco de dados, controle de acesso e desenvolvimento de sistemas desktop.",
+    tech: ["C#", "Windows Forms", "MySQL"],
+    features: [
+      "Cadastro e gerenciamento de livros",
+      "Controle de usuários",
+      "Controle de empréstimos e devoluções",
+      "Perfis de Administrador e Leitor",
+      "Gerenciamento de sessões",
+      "Geração de relatórios em PDF"
+    ],
+    link: "https://github.com/emanuelekm/GerenciamentoBiblioteca.git",
+    demo: null,
+    image: "assets/gerenciamento.webp",
+    // Ordem fixa da galeria: acesso → tela principal → gerenciamento → banco → identidade do sistema.
+    gallery: [
+      "assets/project_biblioteca/01-login.webp",          // login
+      "assets/project_biblioteca/02-inicio-admin.webp",   // painel inicial do administrador
+      "assets/project_biblioteca/03-alterar-acervo.webp", // gerenciamento do acervo
+      "assets/project_biblioteca/04-banco-relacao.webp",  // relação do banco de dados
+      "assets/project_biblioteca/05-librarium-logo.webp", // Librarium
+      "assets/project_biblioteca/06-logo-card.webp"       // identidade visual
+    ],
+  },
 ];
 
 const technologies = [

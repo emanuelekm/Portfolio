@@ -6,7 +6,10 @@ document.addEventListener("DOMContentLoaded", () => {
   setupNav();
   setupThemeToggle();
   setupReveal();
+  setupFooterYear();
 });
+
+const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------------- reusable SVG icons ---------------- */
 
@@ -71,7 +74,16 @@ function setupProjectModal() {
 
   if (!modal) return;
 
-  const openModal = (index) => {
+  const panel = modal.querySelector(".project-modal-panel");
+  // Partes da página que ficam inativas (sem foco nem clique) enquanto o modal está aberto.
+  const background = [document.getElementById("siteNav"), document.querySelector("main"), document.querySelector("footer")];
+  let lastTrigger = null;
+
+  const getFocusable = () =>
+    [...modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+      .filter((el) => el.offsetParent !== null || el === closeBtn);
+
+  const openModal = (index, trigger) => {
     const p = projects[index];
     if (!p) return;
 
@@ -98,21 +110,37 @@ function setupProjectModal() {
     }
     modalLinks.innerHTML = links.length ? links.join("") : '<span class="modal-no-link">Links não disponíveis para este projeto.</span>';
 
+    // Sempre começa do topo, mesmo que outro projeto tenha sido rolado antes.
+    panel.scrollTop = 0;
+    modalGallery.scrollTop = 0;
+
+    lastTrigger = trigger || null;
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+    background.forEach((el) => el && el.setAttribute("inert", ""));
+
+    // O modal pode levar um instante para ficar visível (transição CSS);
+    // se o foco não "pegar" de primeira, tenta de novo no próximo quadro.
     closeBtn.focus();
+    if (document.activeElement !== closeBtn) {
+      requestAnimationFrame(() => requestAnimationFrame(() => closeBtn.focus()));
+    }
   };
 
   const closeModal = () => {
+    if (!modal.classList.contains("open")) return;
     modal.classList.remove("open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    background.forEach((el) => el && el.removeAttribute("inert"));
+    // Devolve o foco ao card que abriu o modal.
+    if (lastTrigger) lastTrigger.focus();
   };
 
   document.getElementById("projectsGrid").addEventListener("click", (event) => {
     const card = event.target.closest("[data-project]");
-    if (card) openModal(Number(card.dataset.project));
+    if (card) openModal(Number(card.dataset.project), card);
   });
 
   closeBtn.addEventListener("click", closeModal);
@@ -122,7 +150,27 @@ function setupProjectModal() {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("open")) closeModal();
+    if (!modal.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+      closeModal();
+      return;
+    }
+
+    // Mantém o Tab circulando dentro do modal.
+    if (event.key === "Tab") {
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
   });
 }
 
@@ -148,8 +196,15 @@ function setupTyping() {
   const target = document.getElementById("typingText");
   if (!target) return;
 
+  // O texto completo para leitores de tela fica no <span class="sr-only"> do HTML;
+  // aqui é só o efeito visual.
   const text = "Olá, eu sou Emanuele Kmiecik";
-  target.setAttribute("aria-label", text);
+
+  if (prefersReducedMotion()) {
+    target.textContent = text;
+    return;
+  }
+
   target.textContent = "";
 
   // Efeito de digitação simples e confiável: apenas um caractere é
@@ -185,23 +240,29 @@ function setupNav() {
   const iconX = document.getElementById("iconX");
 
   let open = false;
-  menuToggle.addEventListener("click", () => {
-    open = !open;
+  const setMenu = (value) => {
+    open = value;
     mobileMenu.classList.toggle("open", open);
     menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
     iconMenu.classList.toggle("hidden", open);
     iconX.classList.toggle("hidden", !open);
-  });
+  };
 
-  mobileMenu.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      open = false;
-      mobileMenu.classList.remove("open");
-      menuToggle.setAttribute("aria-expanded", "false");
-      iconMenu.classList.remove("hidden");
-      iconX.classList.add("hidden");
-    })
-  );
+  menuToggle.addEventListener("click", () => setMenu(!open));
+
+  mobileMenu.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => setMenu(false)));
+
+  // Fecha com Esc (devolvendo o foco ao botão) e ao clicar fora do cabeçalho.
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && open) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  document.addEventListener("click", (event) => {
+    if (open && !nav.contains(event.target)) setMenu(false);
+  });
 }
 
 /* ---------------- dark mode toggle ---------------- */
@@ -210,15 +271,41 @@ function setupThemeToggle() {
   const btn = document.getElementById("themeToggle");
   const iconMoon = document.getElementById("iconMoon");
   const iconSun = document.getElementById("iconSun");
-  let dark = false;
+  const root = document.documentElement;
 
-  btn.addEventListener("click", () => {
-    dark = !dark;
-    document.documentElement.classList.toggle("dark", dark);
+  // O tema inicial já foi aplicado por um script no <head> (escolha salva ou preferência do sistema).
+  const applyTheme = (dark) => {
+    root.classList.toggle("dark", dark);
     btn.setAttribute("aria-label", dark ? "Ativar modo claro" : "Ativar modo escuro");
     iconMoon.classList.toggle("hidden", dark);
     iconSun.classList.toggle("hidden", !dark);
+  };
+
+  applyTheme(root.classList.contains("dark"));
+
+  btn.addEventListener("click", () => {
+    const dark = !root.classList.contains("dark");
+    applyTheme(dark);
+    try {
+      localStorage.setItem("theme", dark ? "dark" : "light");
+    } catch (e) {
+      // Navegação privada pode bloquear o localStorage; o tema só não fica salvo.
+    }
   });
+
+  // Se a pessoa nunca escolheu, acompanha a mudança de tema do sistema.
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) {}
+    if (!saved) applyTheme(event.matches);
+  });
+}
+
+/* ---------------- footer year ---------------- */
+
+function setupFooterYear() {
+  const year = document.getElementById("currentYear");
+  if (year) year.textContent = String(new Date().getFullYear());
 }
 
 /* ---------------- reveal on scroll ---------------- */
