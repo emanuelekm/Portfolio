@@ -91,12 +91,17 @@ const projects = [
       "Segurança: login, RLS no banco (cada pessoa só acessa os próprios dados) e chaves fora do código"
     ],
     link: "https://github.com/emanuelekm/financas-site",
-    // Sem link para o site no ar e sem prints das telas: o app guarda dados financeiros reais.
-    // Para mostrar telas aqui, use capturas de uma conta de teste com dados fictícios.
+    // Sem link para o site no ar: o app guarda dados financeiros reais.
+    // Nos prints, todos os valores em R$ e percentuais foram desfocados antes de entrar aqui,
+    // e a parte com nomes de bancos e saldos por conta foi cortada.
     demo: null,
     image: "assets/financas.webp",
     gallery: [
-      "assets/financas.webp" // capa ilustrativa (sem dados reais)
+      "assets/project_financas/01-login.webp",   // tela de login
+      "assets/project_financas/02-inicio.webp",  // painel inicial (valores ocultos)
+      "assets/project_financas/03-lancar.webp",  // novo lançamento
+      "assets/project_financas/04-resumo.webp",  // resumo mensal (valores ocultos)
+      "assets/project_financas/05-ajustes.webp"  // cadastros e configurações
     ],
   },
 ];
