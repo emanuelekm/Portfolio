@@ -12,21 +12,21 @@ const projects = [
     features: ["Processamento de ordens de serviço", "Geração de respostas com IA", "Validação automática das respostas", "Organização dos resultados em planilha"],
     link: "https://github.com/emanuelekm/Automacao_N8N.git",
     demo: null,
-    image: "assets/automacao.png",
+    image: "assets/automacao.webp",
     // Ordem fixa da galeria: visão geral → entrada → processamento → IA → validação → resultados → saída.
     gallery: [
-      "assets/project_n8n/Worflow N8N.png",                         // 01 — fluxo completo
-      "assets/project_n8n/planilha de dados  - google sheets.png",  // 02 — dados de entrada
-      "assets/project_n8n/Get rows in sheet.png",                   // 03 — leitura da planilha
-      "assets/project_n8n/IA Agent.png",                            // 04 — agente de IA
-      "assets/project_n8n/Code in JavaScript.png",                  // 05 — processamento em JavaScript
-      "assets/project_n8n/if.png",                                 // 06 — decisão do fluxo
-      "assets/project_n8n/Validacao.png",                          // 07 — validação
-      "assets/project_n8n/Complet code.png",                       // 08 — código completo
-      "assets/project_n8n/Mensagem gerada pela IA.png",             // 09 — resposta gerada
-      "assets/project_n8n/Resposta FALSO.png",                     // 10 — resultado rejeitado
-      "assets/project_n8n/Resultado da demonstracao.png",          // 11 — resultado da execução
-      "assets/project_n8n/Mensagem gerada e enviada por email.png"  // 12 — envio final
+      "assets/project_n8n/01-workflow-n8n.webp",            // fluxo completo
+      "assets/project_n8n/02-planilha-google-sheets.webp",  // dados de entrada
+      "assets/project_n8n/03-get-rows-in-sheet.webp",       // leitura da planilha
+      "assets/project_n8n/04-ia-agent.webp",                // agente de IA
+      "assets/project_n8n/05-code-javascript.webp",         // processamento em JavaScript
+      "assets/project_n8n/06-if.webp",                      // decisão do fluxo
+      "assets/project_n8n/07-validacao.webp",               // validação
+      "assets/project_n8n/08-codigo-completo.webp",         // código completo
+      "assets/project_n8n/09-mensagem-gerada-ia.webp",      // resposta gerada
+      "assets/project_n8n/10-resposta-falso.webp",          // resultado rejeitado
+      "assets/project_n8n/11-resultado-demonstracao.webp",  // resultado da execução
+      "assets/project_n8n/12-mensagem-enviada-email.webp"   // envio final
     ],
   },
   {
@@ -39,11 +39,11 @@ const projects = [
     features: ["Análise de resultados", "Identificação de níveis de defeitos", "Indicadores de qualidade", "Acompanhamento de dados de P&D"],
     link: "https://github.com/emanuelekm/packaging_quality_analytics.git",
     demo: null,
-    image: "assets/powerbi.png",
+    image: "assets/powerbi.webp",
     // Ordem fixa da galeria: visão principal do dashboard.
     // Novas capturas podem ser adicionadas ao final desta lista sem depender da ordem da pasta.
     gallery: [
-      "assets/powerbi.png" // 01 — visão principal do dashboard
+      "assets/powerbi.webp" // visão principal do dashboard
     ],
   },
   {
@@ -63,15 +63,15 @@ const projects = [
   ],
   link: "https://github.com/emanuelekm/GerenciamentoBiblioteca.git",
   demo: null,
-  image: "assets/gerenciamento.png",
+  image: "assets/gerenciamento.webp",
   // Ordem fixa da galeria: acesso → tela principal → gerenciamento → banco → identidade do sistema.
   gallery: [
-    "assets/project_biblioteca/login.png",          // 01 — login
-    "assets/project_biblioteca/inicio-admin.png",   // 02 — painel inicial do administrador
-    "assets/project_biblioteca/alterar-acervo.png", // 03 — gerenciamento do acervo
-    "assets/project_biblioteca/banco-relacao.png",  // 04 — relação do banco de dados
-    "assets/project_biblioteca/librarium-logo.png", // 05 — Librarium
-    "assets/project_biblioteca/logo-card.png"       // 06 — identidade visual
+    "assets/project_biblioteca/01-login.webp",          // login
+    "assets/project_biblioteca/02-inicio-admin.webp",   // painel inicial do administrador
+    "assets/project_biblioteca/03-alterar-acervo.webp", // gerenciamento do acervo
+    "assets/project_biblioteca/04-banco-relacao.webp",  // relação do banco de dados
+    "assets/project_biblioteca/05-librarium-logo.webp", // Librarium
+    "assets/project_biblioteca/06-logo-card.webp"       // identidade visual
   ],
 },
 ];
