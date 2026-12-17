@@ -74,6 +74,31 @@ const projects = [
       "assets/project_biblioteca/06-logo-card.webp"       // identidade visual
     ],
   },
+  {
+    index: "04",
+    title: "Controle Financeiro Pessoal",
+    shortDescription: "Web App + Finanças",
+    description: "Aplicação web de finanças pessoais desenvolvida em dupla com React, TypeScript e Supabase, para controlar receitas, despesas, cartões de crédito, investimentos e o faturamento como MEI em um só lugar.",
+    objective: "Substituir uma planilha de controle financeiro por um sistema com login, regras de cálculo testadas e proteção dos dados, aplicando boas práticas de segurança em uma aplicação com informações sensíveis.",
+    tech: ["React", "TypeScript", "Vite", "Tailwind CSS", "Supabase", "PostgreSQL", "Recharts", "Vitest", "GitHub Actions"],
+    features: [
+      "Lançamentos e contas fixas com previsto e realizado",
+      "Cartões de crédito com faturas, parcelas e limite disponível",
+      "Resumo mensal e painel com gráficos",
+      "Carteira de investimentos com cotações automáticas e projeção",
+      "Controle de faturamento e limite anual do MEI",
+      "Avisos por e-mail, notificações e backup semanal criptografado",
+      "Segurança: login, RLS no banco (cada pessoa só acessa os próprios dados) e chaves fora do código"
+    ],
+    link: "https://github.com/emanuelekm/financas-site",
+    // Sem link para o site no ar e sem prints das telas: o app guarda dados financeiros reais.
+    // Para mostrar telas aqui, use capturas de uma conta de teste com dados fictícios.
+    demo: null,
+    image: "assets/financas.webp",
+    gallery: [
+      "assets/financas.webp" // capa ilustrativa (sem dados reais)
+    ],
+  },
 ];
 
 const technologies = [
