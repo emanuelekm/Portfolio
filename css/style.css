@@ -379,6 +379,16 @@ h1, h2, h3, h4 {
 }
 .btn-primary:hover { transform: translateY(-2px); }
 
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 0.875rem 1.75rem;
+  font-weight: 600;
+  transition: transform 200ms;
+}
+.btn-secondary:hover { transform: translateY(-2px); }
+
 /* ===================================================================
    SECTIONS (generic)
 =================================================================== */
@@ -439,8 +449,6 @@ section { padding: 6rem 0; }
 .contact-btn-primary:hover { transform: translateY(-2px); }
 .contact-btn-secondary { background: var(--surface); transition: transform 200ms; }
 .contact-btn-secondary:hover { transform: translateY(-2px); }
-.contact-link-line { margin-top: 2rem; font-size: 0.875rem; color: var(--muted-foreground); }
-.contact-link-line a { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--brand-orange); }
 
 /* ---------- footer ---------- */
 
